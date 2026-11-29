@@ -1,6 +1,6 @@
 # Pacific County Jail Roster Monitor — Project Context
 
-Live site: https://recordwatch.github.io/Pacific-county-monitor/ (GitHub Pages from the `gh-pages` branch, deployed by the workflow's `deploy` job after every successful scrape).
+Live site: https://pacific.wajaildata.org (custom domain added 2026-11-28; the old github.io URL redirects here) (GitHub Pages from the `gh-pages` branch, deployed by the workflow's `deploy` job after every successful scrape).
 
 ## Standing rules (every session, before any work)
 1. Always paste the full, real diff. Never a summary.
