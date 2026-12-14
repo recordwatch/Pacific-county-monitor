@@ -470,5 +470,13 @@
   "firstSeenAt": "2026-12-12T08:05:02-08:00",
   "lastSeenAt": "2026-12-13T07:05:02-08:00",
   "matchedBookingId": "205103|21:45:57 09/23/2026"
+ },
+ {
+  "name": "MEDINA-MERINO, JOSE RAYMUNDO",
+  "releasedAt": "2026-12-14T11:17:14-08:00",
+  "releasedAtRaw": "11:17:14 12/14/2026",
+  "firstSeenAt": "2026-12-14T12:05:03-08:00",
+  "lastSeenAt": "2026-12-14T12:05:03-08:00",
+  "matchedBookingId": "191305|01:06:22 12/13/2026"
  }
 ]
