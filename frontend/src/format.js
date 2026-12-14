@@ -19,6 +19,16 @@ export function showDay(iso) {
   return d && !isNaN(d) ? dayFmt.format(d) : 'Unknown date'
 }
 
+const headingFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+})
+
+// Day heading over a group of rows, e.g. "Wednesday, December 9, 2026".
+export function dayHeading(iso) {
+  const d = iso ? new Date(iso) : null
+  return d && !isNaN(d) ? headingFmt.format(d) : 'Unknown date'
+}
+
 export function duration(ms) {
   if (!(ms > 0)) return null
   const mins = Math.floor(ms / 60000)

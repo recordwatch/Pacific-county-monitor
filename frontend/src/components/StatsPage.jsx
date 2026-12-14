@@ -8,13 +8,13 @@ function Range({ r }) {
   return r ? <>{showDay(r.from)} – {showDay(r.to)}</> : <>no data yet</>
 }
 
-function Card({ num, label, sub }) {
+// Summary numbers as a ruled ledger card (Mason/hub style).
+function LedgerRow({ num, label, sub, gold }) {
   return (
-    <div className="stat-card">
-      <div className="stat-card-num">{num}</div>
-      <div className="stat-card-label">{label}</div>
-      {sub && <div className="stat-card-sub">{sub}</div>}
-    </div>
+    <tr>
+      <th scope="row">{label}{sub && <span>{sub}</span>}</th>
+      <td className={gold ? 'serif gold' : 'serif'}>{num}</td>
+    </tr>
   )
 }
 
@@ -24,14 +24,18 @@ export default function StatsPage({ bookings, status }) {
   const pct = n => (cs.n ? `${((n / cs.n) * 100).toFixed(0)}%` : '—')
 
   return (
-    <div>
-      <div className="section-title">Overview</div>
-      <div className="stats-grid">
-        <Card num={s.inCustody} label="In custody now" sub={`as of ${showTime(status.countyLastModified?.roster) ?? '—'}`} />
-        <Card num={s.released.total} label="Releases recorded" sub={<Range r={s.released.range} />} />
-        <Card num={cs.n ? duration(cs.medianMs) : '—'} label="Median stay" sub={`n = ${cs.n}, county release times only`} />
-        <Card num={pct(cs.within24h)} label="Out within 24 hours" sub={`${cs.within24h} of ${cs.n}, county release times only`} />
-      </div>
+    <div className="stats-page">
+      <section className="lede" aria-label="Statistics">
+        <p className="serif">Jail Statistics</p>
+      </section>
+
+      <div className="stats-section-title">Overview</div>
+      <div className="ledger-card"><table className="ledger"><tbody>
+        <LedgerRow num={s.inCustody} label="In custody now" sub={`as of ${showTime(status.countyLastModified?.roster) ?? '—'}`} gold />
+        <LedgerRow num={s.released.total} label="Releases recorded" sub={<Range r={s.released.range} />} />
+        <LedgerRow num={cs.n ? duration(cs.medianMs) : '—'} label="Median stay" sub={`n = ${cs.n}, county release times only`} />
+        <LedgerRow num={pct(cs.within24h)} label="Out within 24 hours" sub={`${cs.within24h} of ${cs.n}, county release times only`} />
+      </tbody></table></div>
       <ul className="caveats">
         <li>Tracking began {s.tracking ? showDay(s.tracking.from) : '—'}. The {s.launchCohort} people already listed then are included, with stays counted from their real booking time.</li>
         <li>Stays are counted from the county's booking time to release. Only people who already left are counted; current long holds are not in these numbers.</li>
@@ -39,20 +43,20 @@ export default function StatsPage({ bookings, status }) {
         <li>"In custody" is everyone on the county roster; the county does not say who is on work release or home detention.</li>
       </ul>
 
-      <div className="section-title">Length of stay (county release times, n = {cs.n})</div>
+      <div className="stats-section-title">Length of stay (county release times, n = {cs.n})</div>
       <HBarList items={s.bucketsCounty} />
-      <div className="section-title">Length of stay (noticed-gone times, approximate, n = {s.released.detected})</div>
+      <div className="stats-section-title">Length of stay (noticed-gone times, approximate, n = {s.released.detected})</div>
       <HBarList items={s.bucketsDetected} />
 
-      <div className="section-title">Bail type, per charge (n = {s.chargeCount} charges)</div>
-      <div className="section-note">Bail set, not posted. "Same Case" charges carry $0 because the bail is on another charge of the same case.</div>
+      <div className="stats-section-title">Bail type, per charge (n = {s.chargeCount} charges)</div>
+      <div className="stats-card-note">Bail set, not posted. "Same Case" charges carry $0 because the bail is on another charge of the same case.</div>
       <HBarList items={s.bondTypes} />
 
-      <div className="section-title">Court, per charge (n = {s.chargeCount})</div>
-      <div className="section-note">County court codes; meanings not yet confirmed.</div>
+      <div className="stats-section-title">Court, per charge (n = {s.chargeCount})</div>
+      <div className="stats-card-note">County court codes; meanings not yet confirmed.</div>
       <HBarList items={s.courts} />
 
-      <div className="section-title">Arresting agency, per charge (n = {s.chargeCount})</div>
+      <div className="stats-section-title">Arresting agency, per charge (n = {s.chargeCount})</div>
       <HBarList items={s.arrestAgencies} />
 
       <ul className="caveats">
