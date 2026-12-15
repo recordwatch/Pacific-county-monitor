@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { showTime, duration } from '../format'
 import { stayMs } from '../statsUtils'
+import { displayName } from '../names'
 
 function bail(c) {
   if (c.bondType === 'Same Case') return 'Same case (bail set on another charge)'
@@ -9,6 +10,12 @@ function bail(c) {
   return [amount, c.bondType && `(${c.bondType})`].filter(Boolean).join(' ')
 }
 
+const Chevron = () => (
+  <svg className="chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+)
+
+// One person as a ruled row that opens to show details, as on Mason's roster
+// page. Same fields as before; only the layout changed.
 export default function BookingCard({ entry, now }) {
   const [open, setOpen] = useState(false)
   const released = entry.status === 'released'
@@ -18,48 +25,52 @@ export default function BookingCard({ entry, now }) {
   const held = duration(heldMs)
 
   return (
-    <div className={`card ${released ? 'card-released' : 'card-custody'}`}>
-      <div className="card-header" onClick={() => setOpen(!open)}>
-        <div className="card-left">
-          <div className="card-name">{entry.name}</div>
-          <div className="card-meta">
-            #{entry.number} &nbsp;·&nbsp; Booked: {showTime(entry.bookedAt) ?? entry.bookedAtRaw}
-            {held && (
-              <span className="card-time-held"> &nbsp;·&nbsp; {released ? 'Held' : 'Held so far'}: {approx ? `about ${held}` : held}</span>
-            )}
-          </div>
-        </div>
-        <div className="card-right">
-          <span className={`badge ${released ? 'badge-released' : 'badge-custody'}`}>{released ? 'Released' : 'In Custody'}</span>
-          <span className="card-toggle">{open ? '▲' : '▼'}</span>
-        </div>
-      </div>
+    <details className="inmate-row" onToggle={e => setOpen(e.currentTarget.open)}>
+      <summary>
+        <span className="inmate-name">{displayName(entry.name)}</span>
+        <span className="inmate-meta">
+          {held && <span className="inmate-held">{released ? 'Held' : 'Held so far'} {approx ? `about ${held}` : held}</span>}
+          <span className="inmate-time">Booked {showTime(entry.bookedAt) ?? entry.bookedAtRaw}</span>
+          <span className={`tag ${released ? 'tag-released' : 'tag-custody'}`}>{released ? 'Released' : 'In Custody'}</span>
+        </span>
+        <Chevron />
+      </summary>
 
       {open && (
-        <div className="card-body">
+        <div className="inmate-details">
+          <div className="detail-row">
+            <span className="detail-label">Number</span>
+            <span className="detail-value">#{entry.number}</span>
+          </div>
           {released && (
-            <div className="card-release-row">
-              {entry.releaseSource === 'county' ? (
-                <>Released: {showTime(entry.releasedAt)} (county release time)</>
-              ) : (
-                <span className="card-approx">
-                  Left the roster between {showTime(entry.lastSeenInCustodyAt) ?? 'booking'} and {showTime(entry.detectedReleasedAt)}.
-                  {' '}The county's release time wasn't matched, so the time held is approximate.
-                </span>
-              )}
+            <div className="detail-row">
+              <span className="detail-label">Released</span>
+              <span className="detail-value">
+                {entry.releaseSource === 'county' ? (
+                  <>{showTime(entry.releasedAt)} (county release time)</>
+                ) : (
+                  <>
+                    Left the roster between {showTime(entry.lastSeenInCustodyAt) ?? 'booking'} and {showTime(entry.detectedReleasedAt)}.
+                    {' '}The county's release time wasn't matched, so the time held is approximate.
+                  </>
+                )}
+              </span>
             </div>
           )}
           {entry.firstSeenOn === 'bookings' && (
-            <div className="card-release-row card-approx">Booked and released between two hourly checks; seen only on the county's recent-bookings list.</div>
+            <div className="detail-row">
+              <span className="detail-label">Note</span>
+              <span className="detail-value">Booked and released between two hourly checks; seen only on the county's recent-bookings list.</span>
+            </div>
           )}
-          <div className="card-charges">
-            <div className="charges-title">Charges ({entry.charges.length})</div>
-            {entry.charges.length === 0 && <div className="charge-row charge-pending">None listed by the county.</div>}
+          <div className="charges">
+            <h4 className="detail-label">Charges ({entry.charges.length})</h4>
+            {entry.charges.length === 0 && <div className="charge-row charge-sub">None listed by the county.</div>}
             {entry.charges.map((c, i) => (
               <div key={i} className="charge-row">
                 <div className="charge-violation">{c.charge || 'Charge not listed'}</div>
-                <div className="charge-bail">Bail: {bail(c)}</div>
-                <div className="charge-meta">
+                <div className="charge-sub">Bail: {bail(c)}</div>
+                <div className="charge-sub">
                   {[c.court && `Court: ${c.court}`, c.caseNumber && `Case/Warrant #${c.caseNumber}`,
                     c.arrestAgency && `Arresting agency: ${c.arrestAgency}`,
                     c.arrestDateRaw && `Charge date: ${showTime(c.arrestDate) ?? c.arrestDateRaw}`].filter(Boolean).join(' · ')}
@@ -69,6 +80,6 @@ export default function BookingCard({ entry, now }) {
           </div>
         </div>
       )}
-    </div>
+    </details>
   )
 }
