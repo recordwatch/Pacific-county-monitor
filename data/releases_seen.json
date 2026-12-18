@@ -502,5 +502,13 @@
   "firstSeenAt": "2026-12-16T13:05:04-08:00",
   "lastSeenAt": "2026-12-17T11:05:05-08:00",
   "matchedBookingId": "198097|14:39:11 11/11/2026"
+ },
+ {
+  "name": "WEIDOW, GLEN ALLAN",
+  "releasedAt": "2026-12-18T07:48:51-08:00",
+  "releasedAtRaw": "07:48:51 12/18/2026",
+  "firstSeenAt": "2026-12-18T08:05:02-08:00",
+  "lastSeenAt": "2026-12-18T08:05:02-08:00",
+  "matchedBookingId": "207032|21:24:27 09/04/2026"
  }
 ]
