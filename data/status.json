@@ -1,13 +1,13 @@
 {
- "inCustody": 18,
- "lastUpdated": "2026-12-19T00:10:34-08:00",
+ "inCustody": 19,
+ "lastUpdated": "2026-12-19T01:10:21-08:00",
  "countyLastModified": {
-  "roster": "2026-12-19T00:05:02-08:00",
-  "bookings": "2026-12-19T00:05:02-08:00",
-  "releases": "2026-12-19T00:05:02-08:00"
+  "roster": "2026-12-19T01:05:02-08:00",
+  "bookings": "2026-12-19T01:05:01-08:00",
+  "releases": "2026-12-19T01:05:02-08:00"
  },
  "lastRun": {
-  "new": 0,
+  "new": 1,
   "released": 0,
   "reappeared": 0,
   "rebooked": 0,
