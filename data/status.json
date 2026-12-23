@@ -1,17 +1,17 @@
 {
  "inCustody": 12,
- "lastUpdated": "2026-12-23T12:10:37-08:00",
+ "lastUpdated": "2026-12-23T13:10:21-08:00",
  "countyLastModified": {
-  "roster": "2026-12-23T12:05:04-08:00",
-  "bookings": "2026-12-23T12:05:04-08:00",
-  "releases": "2026-12-23T12:05:04-08:00"
+  "roster": "2026-12-23T13:05:05-08:00",
+  "bookings": "2026-12-23T13:05:05-08:00",
+  "releases": "2026-12-23T13:05:05-08:00"
  },
  "lastRun": {
   "new": 0,
-  "released": 1,
+  "released": 0,
   "reappeared": 0,
   "rebooked": 0,
   "shortStays": 0,
-  "countyTimes": 1
+  "countyTimes": 0
  }
 }
