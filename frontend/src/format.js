@@ -14,6 +14,31 @@ export function showTime(iso) {
   return d && !isNaN(d) ? fmt.format(d) : null
 }
 
+// Page-wide look for dates, matching the dateline at the top ("Wednesday,
+// December 30, 2026"): the month is spelled out and times are 12-hour with no
+// seconds. All three return null for a missing or unreadable time, like showTime.
+const PT = 'America/Los_Angeles'
+const prettyDayFmt = new Intl.DateTimeFormat('en-US', { timeZone: PT, month: 'short', day: 'numeric', year: 'numeric' })
+const prettyClockFmt = new Intl.DateTimeFormat('en-US', { timeZone: PT, hour: 'numeric', minute: '2-digit' })
+const longDayFmt = new Intl.DateTimeFormat('en-US', { timeZone: PT, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+const readDate = iso => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d : null }
+
+export function prettyDay(iso) {
+  const d = readDate(iso)
+  return d ? prettyDayFmt.format(d) : 'Unknown date'
+}
+
+export function prettyTime(iso) {
+  const d = readDate(iso)
+  return d ? `${prettyDayFmt.format(d)}, ${prettyClockFmt.format(d)}` : null
+}
+
+// "Wednesday, December 30, 2026, 3:03 AM" for the lede lines.
+export function longTime(iso) {
+  const d = readDate(iso)
+  return d ? `${longDayFmt.format(d)}, ${prettyClockFmt.format(d)}` : null
+}
+
 export function showDay(iso) {
   const d = iso ? new Date(iso) : null
   return d && !isNaN(d) ? dayFmt.format(d) : 'Unknown date'

@@ -38,7 +38,7 @@ function Lede({ status, title, search, setSearch }) {
   )
 }
 
-function List({ entries, groupBy, now, status }) {
+function List({ entries, groupBy, now, status, hideCount = false }) {
   const [search, setSearch] = useState('')
   const q = search.trim().toLowerCase()
   const shown = q ? entries.filter(e => e.name.toLowerCase().includes(q)) : entries
@@ -53,7 +53,7 @@ function List({ entries, groupBy, now, status }) {
       <Lede status={status} search={search} setSearch={setSearch} />
       {shown.length === 0 ? <div className="empty">No records match.</div> : (
         <div className="log">
-          <div className="log-count">{shown.length} record{shown.length !== 1 ? 's' : ''}</div>
+          {(!hideCount || q) && <div className="log-count">{shown.length} record{shown.length !== 1 ? 's' : ''}</div>}
           {groups.map(g => (
             <section key={g.day}>
               <h2 className="date-label serif">{g.day}</h2>
@@ -85,7 +85,7 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<Page>{({ bookings, status }) => (
-          <List now={status.lastUpdated} status={status} groupBy="bookedAt"
+          <List now={status.lastUpdated} status={status} groupBy="bookedAt" hideCount
             entries={Object.values(bookings).filter(b => b.status === 'in_custody').sort(byTime('bookedAt'))} />
         )}</Page>} />
         <Route path="/released" element={<Page>{({ bookings, status }) => (

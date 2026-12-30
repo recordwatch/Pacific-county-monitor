@@ -1,11 +1,11 @@
 import HBarList from './HBarList'
 import { computeStats } from '../statsUtils'
-import { showDay, showTime, duration } from '../format'
+import { prettyDay, prettyTime, duration } from '../format'
 
 // Counts only: computeStats never returns a name.
 
 function Range({ r }) {
-  return r ? <>{showDay(r.from)} – {showDay(r.to)}</> : <>no data yet</>
+  return r ? <>{prettyDay(r.from)} – {prettyDay(r.to)}</> : <>no data yet</>
 }
 
 // Summary numbers as a ruled ledger card (Mason/hub style).
@@ -31,13 +31,13 @@ export default function StatsPage({ bookings, status }) {
 
       <div className="stats-section-title">Overview</div>
       <div className="ledger-card"><table className="ledger"><tbody>
-        <LedgerRow num={s.inCustody} label="In custody now" sub={`as of ${showTime(status.countyLastModified?.roster) ?? '—'}`} gold />
+        <LedgerRow num={s.inCustody} label="In custody now" sub={`as of ${prettyTime(status.countyLastModified?.roster) ?? '—'}`} gold />
         <LedgerRow num={s.released.total} label="Releases recorded" sub={<Range r={s.released.range} />} />
         <LedgerRow num={cs.n ? duration(cs.medianMs) : '—'} label="Median stay" sub={`n = ${cs.n}, county release times only`} />
         <LedgerRow num={pct(cs.within24h)} label="Out within 24 hours" sub={`${cs.within24h} of ${cs.n}, county release times only`} />
       </tbody></table></div>
       <ul className="caveats">
-        <li>Tracking began {s.tracking ? showDay(s.tracking.from) : '—'}. The {s.launchCohort} people already listed then are included, with stays counted from their real booking time.</li>
+        <li>Tracking began {s.tracking ? prettyDay(s.tracking.from) : '—'}. The {s.launchCohort} people already listed then are included, with stays counted from their real booking time.</li>
         <li>Stays are counted from the county's booking time to release. Only people who already left are counted; current long holds are not in these numbers.</li>
         <li>Median and "within 24 hours" use only releases matched to the county's own release time ({s.released.county} of {s.released.total}). The rest ({s.released.detected}) are times we noticed someone gone, accurate to about an hour.</li>
         <li>"In custody" is everyone on the county roster; the county does not say who is on work release or home detention.</li>

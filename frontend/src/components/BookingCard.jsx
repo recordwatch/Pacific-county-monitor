@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { showTime, duration } from '../format'
+import { prettyTime, duration } from '../format'
 import { stayMs } from '../statsUtils'
 import { displayName } from '../names'
 
@@ -30,7 +30,7 @@ export default function BookingCard({ entry, now }) {
         <span className="inmate-name">{displayName(entry.name)}</span>
         <span className="inmate-meta">
           {held && <span className="inmate-held">{released ? 'Held' : 'Held so far'} {approx ? `about ${held}` : held}</span>}
-          <span className="inmate-time">Booked {showTime(entry.bookedAt) ?? entry.bookedAtRaw}</span>
+          <span className="inmate-time">Booked {prettyTime(entry.bookedAt) ?? entry.bookedAtRaw}</span>
           <span className={`tag ${released ? 'tag-released' : 'tag-custody'}`}>{released ? 'Released' : 'In Custody'}</span>
         </span>
         <Chevron />
@@ -47,10 +47,10 @@ export default function BookingCard({ entry, now }) {
               <span className="detail-label">Released</span>
               <span className="detail-value">
                 {entry.releaseSource === 'county' ? (
-                  <>{showTime(entry.releasedAt)} (county release time)</>
+                  <>{prettyTime(entry.releasedAt)} (county release time)</>
                 ) : (
                   <>
-                    Left the roster between {showTime(entry.lastSeenInCustodyAt) ?? 'booking'} and {showTime(entry.detectedReleasedAt)}.
+                    Left the roster between {prettyTime(entry.lastSeenInCustodyAt) ?? 'booking'} and {prettyTime(entry.detectedReleasedAt)}.
                     {' '}The county's release time wasn't matched, so the time held is approximate.
                   </>
                 )}
@@ -73,7 +73,7 @@ export default function BookingCard({ entry, now }) {
                 <div className="charge-sub">
                   {[c.court && `Court: ${c.court}`, c.caseNumber && `Case/Warrant #${c.caseNumber}`,
                     c.arrestAgency && `Arresting agency: ${c.arrestAgency}`,
-                    c.arrestDateRaw && `Charge date: ${showTime(c.arrestDate) ?? c.arrestDateRaw}`].filter(Boolean).join(' · ')}
+                    c.arrestDateRaw && `Charge date: ${prettyTime(c.arrestDate) ?? c.arrestDateRaw}`].filter(Boolean).join(' · ')}
                 </div>
               </div>
             ))}
