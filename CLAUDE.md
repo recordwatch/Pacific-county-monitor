@@ -92,5 +92,10 @@ Everyone on the roster at the first run gets `firstSeen` = launch. Some were boo
 - [x] **GitHub Pages on** (Oct 10): Settings → Pages → Deploy from a branch → `gh-pages` / root. Not `main`, which has no `index.html` and 404s.
 - [ ] **Hub button for Pacific:** once GitHub Pages is live, add a `<a class="nav-btn">` for Pacific County to the `.nav-section` block in `recordwatch/mason-jail-roster`'s `server.js` (serves the wajaildata.org homepage). Needs push access to that repo. Don't add it before the site is live (it would link to a 404).
 
+## Look
+- Gray look since 2026-12-30, shared with wajaildata.org: palette in `frontend/src/theme.css` (from `mason-jail-roster` `GRAY_COLORS`), Barlow Condensed headings, Lato body, Cardo italic names in a lighter card, charcoal top bar, double line kept under the header
+- Light only: dark mode and its toggle were removed (user's call); page is cream `#F2EFE6`, name cards `#FBF9F4`
+- Red, yellow and green are only for data, never decoration; no blue
+
 ## Template
 Built from `recordwatch/whatcom-jail-monitor` (public + Pages, Oct 9 hardening). Fix-once-check-siblings: Whatcom's CLAUDE.md is missing these standing rules.
